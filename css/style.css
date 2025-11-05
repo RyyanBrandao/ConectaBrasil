@@ -1,0 +1,349 @@
+/* ========================================
+   1. SISTEMA DE DESIGN (Requisito Parte 2)
+   ========================================
+*/
+
+:root {
+    /* 1.1. Paleta de Cores (Mínimo 8 cores) */
+    /* Cores Primárias (Azul "Conecta Brasil") */
+    --cor-primaria: #007BFF;
+    --cor-primaria-escura: #0056b3;
+    --cor-primaria-clara: #cce5ff;
+
+    /* Cores Secundárias (Verde "Sustentável") */
+    --cor-secundaria: #28a745;
+    --cor-secundaria-clara: #d4edda;
+
+    /* Cores Neutras (Texto, fundos) */
+    --cor-fundo: #F8F9FA;
+    --cor-texto: #333333;
+    --cor-texto-claro: #FFFFFF;
+    --cor-bordas: #DDDDDD;
+
+    /* 1.2. Tipografia Hierárquica (Mínimo 5 tamanhos) */
+    --fonte-principal: 'Arial', sans-serif;
+    
+    --tamanho-titulo-h1: 2.5rem;  /* 40px */
+    --tamanho-titulo-h2: 2.0rem;  /* 32px */
+    --tamanho-titulo-h3: 1.5rem;  /* 24px */
+    --tamanho-texto-grande: 1.25rem; /* 20px */
+    --tamanho-texto-normal: 1rem;    /* 16px (base) */
+
+    /* 1.3. Sistema de Espaçamento Modular (múltiplos de 8) */
+    --espaco-p: 8px;
+    --espaco-m: 16px;
+    --espaco-g: 24px;
+    --espaco-gg: 32px;
+    --espaco-xg: 48px;
+    --espaco-xxg: 64px;
+}
+
+/* ========================================
+   2. ESTILOS GERAIS (Reset e Base)
+   ========================================
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    font-size: var(--tamanho-texto-normal);
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+img, video, audio {
+    max-width: 100%; /* Mídias responsivas */
+    height: auto;
+    display: block;
+    margin-bottom: var(--espaco-m);
+}
+
+a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--cor-primaria-escura);
+    text-decoration: underline;
+}
+
+/* Container principal para centralizar o conteúdo */
+header, main, footer {
+    width: 100%;
+}
+
+/* Usamos 'main > section' para centralizar todas as seções */
+main > section {
+    width: 90%;
+    max-width: 1100px;
+    margin: var(--espaco-xxg) auto; /* Espaço de 64px entre seções */
+    padding: var(--espaco-gg);
+    background-color: var(--cor-texto-claro);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* ========================================
+   3. LEIAUTE (Header, Nav, Footer)
+   ========================================
+*/
+
+header {
+    background-color: var(--cor-texto-claro);
+    padding: var(--espaco-g) 0;
+    border-bottom: 2px solid var(--cor-bordas);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--cor-primaria);
+    margin-bottom: var(--espaco-p);
+    font-size: var(--tamanho-titulo-h1);
+}
+
+header p {
+    font-size: var(--tamanho-texto-grande);
+    color: #555;
+    margin-bottom: var(--espaco-m);
+}
+
+/* 3.1. Navegação (Requisito: Flexbox) */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--espaco-g); /* Espaço entre os links */
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: var(--tamanho-texto-grande);
+    padding: var(--espaco-p) var(--espaco-m);
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: var(--cor-fundo);
+    text-decoration: none;
+}
+
+footer {
+    background-color: var(--cor-texto);
+    color: var(--cor-texto-claro);
+    text-align: center;
+    padding: var(--espaco-gg) var(--espaco-m);
+    margin-top: var(--espaco-xg);
+}
+
+footer a {
+    color: var(--cor-primaria-clara);
+}
+
+footer address {
+    line-height: 1.8;
+    margin-bottom: var(--espaco-m);
+}
+
+/* ========================================
+   4. COMPONENTES (Cards, Botões, Forms)
+   ========================================
+*/
+
+/* 4.1. Cards de Projetos (Requisito: CSS Grid) */
+#projetos {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 coluna (padrão mobile) */
+    gap: var(--espaco-gg);
+}
+
+#projetos h2 {
+    text-align: center;
+    grid-column: 1 / -1; /* Título ocupa a linha inteira */
+}
+
+#projetos article {
+    border: 1px solid var(--cor-bordas);
+    border-radius: 8px;
+    overflow: hidden; /* Para o radius funcionar na imagem */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+#projetos article:hover {
+    transform: translateY(-5px);
+}
+
+#projetos article img {
+    margin-bottom: 0;
+}
+
+#projetos article h3,
+#projetos article p {
+    padding: 0 var(--espaco-m) var(--espaco-m);
+}
+
+#projetos article h3 {
+    color: var(--cor-primaria);
+    padding-top: var(--espaco-m);
+}
+
+/* 4.2. Botões (Requisito: Estados visuais) */
+button,
+input[type="submit"],
+input[type="reset"] {
+    display: inline-block;
+    padding: var(--espaco-m) var(--espaco-g);
+    font-size: var(--tamanho-texto-normal);
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-right: var(--espaco-p);
+}
+
+/* Botão principal (Submit) */
+button[type="submit"] {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+    border: none;
+}
+
+/* Botão secundário (Reset) */
+button[type="reset"] {
+    background-color: transparent;
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-bordas);
+}
+
+/* Estados (hover, focus, active) */
+button[type="submit"]:hover {
+    background-color: #218838; /* Verde mais escuro */
+}
+
+button[type="reset"]:hover {
+    background-color: var(--cor-fundo);
+}
+
+button:focus,
+input[type="submit"]:focus,
+input[type="reset"]:focus {
+    outline: 3px solid var(--cor-primaria-clara);
+    outline-offset: 2px;
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="reset"]:active {
+    transform: scale(0.98);
+}
+
+
+/* 4.3. Formulários (Requisito: Estilizado) */
+form {
+    padding: var(--espaco-gg);
+    border-radius: 8px;
+    border: 1px solid var(--cor-bordas);
+}
+
+fieldset {
+    border: 1px solid var(--cor-bordas);
+    padding: var(--espaco-g);
+    margin-bottom: var(--espaco-g);
+    border-radius: 4px;
+}
+
+legend {
+    padding: 0 var(--espaco-p);
+    font-weight: bold;
+    font-size: var(--tamanho-texto-grande);
+    color: var(--cor-primaria);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--espaco-p);
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: var(--espaco-m);
+    font-size: var(--tamanho-texto-normal);
+    border: 1px solid var(--cor-bordas);
+    border-radius: 4px;
+    margin-bottom: var(--espaco-m);
+}
+
+/* 4.4. Validação Visual (Requisito: Formulários) */
+input:invalid:not(:placeholder-shown) {
+    border-color: #dc3545; /* Vermelho */
+}
+
+input:focus:invalid:not(:placeholder-shown) {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+}
+
+input:valid {
+    border-color: var(--cor-secundaria); /* Verde */
+}
+
+
+/* ========================================
+   5. RESPONSIVIDADE (Requisito: Breakpoints)
+   ========================================
+*/
+
+/* Ponto de quebra: Tablets (768px) */
+@media (min-width: 768px) {
+    
+    /* Cards de Projeto (projetos.html) */
+    #projetos {
+        /* 2 colunas no tablet */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Ponto de quebra: Desktops (1024px) */
+@media (min-width: 1024px) {
+    
+    /* Cards de Projeto (projetos.html) */
+    #projetos {
+        /* 3 colunas no desktop */
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* Ponto de quebra: Mobile (Abaixo de 767px) */
+@media (max-width: 767px) {
+    
+    /* Ajustes de fonte para telas pequenas */
+    h1 { font-size: 2.0rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.25rem; }
+
+    /* Navegação vira vertical em mobile */
+    nav ul {
+        flex-direction: column;
+        gap: var(--espaco-p);
+    }
+
+    /* NOTA: O "menu hambúrguer" interativo
+       (que esconde e mostra o menu) 
+       será feito na Parte 3 com JavaScript! 
+    */
+}
